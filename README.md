@@ -2,9 +2,9 @@
 
 The trade logs behind the figures on the [HuntersAlgo results page](https://huntersalgo.com/results), in one place so they can be downloaded and checked.
 
-**Every file here is a hypothetical result.** None of it is a live trading record, and none of it is a customer's account. The HunterML files come from NinjaTrader 8 market replay and Strategy Analyzer runs. The HunterBreakOut file comes from a Strategy Analyzer backtest.
+**Every file here is a hypothetical result.** None of it is a live trading record, and none of it is a customer's account. The V3.1 files and the HunterBreakOut file come from NinjaTrader 8 Strategy Analyzer backtests. The HunterML files come from market replay and Strategy Analyzer runs.
 
-All 21 files are byte-identical copies of the ones served at `huntersalgo.com/results/`.
+All 51 files are byte-identical copies of the ones served at `huntersalgo.com/results/`.
 
 ## What is in here
 
@@ -12,8 +12,66 @@ All 21 files are byte-identical copies of the ones served at `huntersalgo.com/re
 | --- | --- | --- |
 | [`hunterml/trades/`](hunterml/trades) | 10 CSV | One row per trade for each of the ten HunterML templates |
 | [`hunterml/excursions/`](hunterml/excursions) | 10 CSV | The same trades with exit price, MAE, MFE, stop and target |
-| [`hunterbreakout/`](hunterbreakout) | 1 JSON | The HunterBreakOut backtest trade log |
+| [`v31/`](v31) | 30 CSV | One Strategy Analyzer trade log per V3.1 template, seven strategies, 29 Mar to 30 Sep 2026 |
+| [`hunterbreakout/`](hunterbreakout) | 1 JSON | The April 2026 HunterBreakOut backtest trade log |
 | [`analysis/`](analysis) | Script, 3 charts | Summary table, cumulative result, drawdown and excursion charts built from the CSVs |
+
+## V3.1 templates (26 October 2026)
+
+The current template set for seven of the rule-based strategies: HunterKillShot, HunterEMA, HunterFlare, HunterICT, Hunter3BP, HunterGC and HunterBreakOut, each on one to three markets, each in a full-size and a micro version. The settings were tuned on 1 Oct 2024 to 30 Sep 2026 and then run on 1 Oct 2023 to 30 Sep 2024, a year the tuning never saw; the fifteen kept are the ones that made money in that year with a drawdown under three times the profit. The template files themselves are part of the subscription and are not published here.
+
+Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template over 29 Mar to 30 Sep 2026: minute bars, one contract, commission and slippage off, Eastern time. The same figures, with the summary screenshots, are on each strategy's results page, for example [HunterKillShot](https://huntersalgo.com/strategies/hunterkillshot/results). These six months sit inside the tuning window, so they show the settings at their best; the year never used for tuning is the honest number, and it is on the results pages.
+
+| Strategy | Instrument | Bars | Trades | Net | Profit factor | Max drawdown | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hunter3BP | NQ 12-26 | 4 min | 15 | $19,960 | 7.89 | ($1,400) | [trades](v31/hunter3bp/hunter3bp-nq-4min-trades.csv) |
+| Hunter3BP | MNQ 12-26 | 4 min | 15 | $1,098.50 | 2.44 | ($540) | [trades](v31/hunter3bp/hunter3bp-mnq-4min-trades.csv) |
+| Hunter3BP | ES 12-26 | 15 min | 26 | $12,437.50 | 3.33 | ($1,762.50) | [trades](v31/hunter3bp/hunter3bp-es-15min-trades.csv) |
+| Hunter3BP | MES 12-26 | 15 min | 26 | $1,076.25 | 2.62 | ($202.50) | [trades](v31/hunter3bp/hunter3bp-mes-15min-trades.csv) |
+| HunterBreakOut | ES 12-26 | 60 min | 61 | $17,875 | 2.08 | ($3,450) | [trades](v31/hunterbreakout/hunterbreakout-es-60min-trades.csv) |
+| HunterBreakOut | MES 12-26 | 60 min | 60 | $1,091.25 | 1.56 | ($637.50) | [trades](v31/hunterbreakout/hunterbreakout-mes-60min-trades.csv) |
+| HunterEMA | GC 12-26 | 15 min | 66 | $39,180 | 2.30 | ($5,210) | [trades](v31/hunterema/hunterema-gc-15min-trades.csv) |
+| HunterEMA | MGC 12-26 | 15 min | 65 | $3,719 | 2.22 | ($529) | [trades](v31/hunterema/hunterema-mgc-15min-trades.csv) |
+| HunterEMA | NQ 12-26 | 30 min | 142 | $6,640 | 1.90 | ($960) | [trades](v31/hunterema/hunterema-nq-30min-trades.csv) |
+| HunterEMA | MNQ 12-26 | 30 min | 143 | $656 | 1.88 | ($124) | [trades](v31/hunterema/hunterema-mnq-30min-trades.csv) |
+| HunterEMA | YM 12-26 | 60 min | 112 | $3,580 | 1.16 | ($4,495) | [trades](v31/hunterema/hunterema-ym-60min-trades.csv) |
+| HunterEMA | MYM 12-26 | 60 min | 110 | $158 | 1.07 | ($581.50) | [trades](v31/hunterema/hunterema-mym-60min-trades.csv) |
+| HunterFlare | GC 12-26 | 2 min | 176 | $30,890 | 1.56 | ($5,510) | [trades](v31/hunterflare/hunterflare-gc-2min-trades.csv) |
+| HunterFlare | MGC 12-26 | 2 min | 141 | $1,277 | 1.26 | ($696) | [trades](v31/hunterflare/hunterflare-mgc-2min-trades.csv) |
+| HunterFlare | YM 12-26 | 2 min | 252 | $5,130 | 1.12 | ($4,560) | [trades](v31/hunterflare/hunterflare-ym-2min-trades.csv) |
+| HunterFlare | MYM 12-26 | 2 min | 251 | -$383 | 0.92 | ($1,062) | [trades](v31/hunterflare/hunterflare-mym-2min-trades.csv) |
+| HunterFlare | ES 12-26 | 15 min | 32 | $5,025 | 2.46 | ($900) | [trades](v31/hunterflare/hunterflare-es-15min-trades.csv) |
+| HunterFlare | MES 12-26 | 15 min | 29 | $323.75 | 1.82 | ($222.50) | [trades](v31/hunterflare/hunterflare-mes-15min-trades.csv) |
+| HunterGC | GC 12-26 | 1 min | 32 | $19,180 | 2.70 | ($4,150) | [trades](v31/huntergc/huntergc-gc-1min-trades.csv) |
+| HunterGC | MGC 12-26 | 1 min | 33 | $2,035 | 2.76 | ($348) | [trades](v31/huntergc/huntergc-mgc-1min-trades.csv) |
+| HunterICT | GC 12-26 | 4 min | 54 | $39,420 | 3.20 | ($3,580) | [trades](v31/hunterict/hunterict-gc-4min-trades.csv) |
+| HunterICT | MGC 12-26 | 4 min | 51 | $2,378 | 2.01 | ($548) | [trades](v31/hunterict/hunterict-mgc-4min-trades.csv) |
+| HunterICT | YM 12-26 | 45 min | 13 | $1,425 | 3.16 | ($610) | [trades](v31/hunterict/hunterict-ym-45min-trades.csv) |
+| HunterICT | MYM 12-26 | 45 min | 16 | $57 | 1.63 | ($81) | [trades](v31/hunterict/hunterict-mym-45min-trades.csv) |
+| HunterKillShot | GC 12-26 | 20 min | 99 | $83,050 | 1.68 | ($13,910) | [trades](v31/hunterkillshot/hunterkillshot-gc-20min-trades.csv) |
+| HunterKillShot | MGC 12-26 | 20 min | 114 | $7,952 | 1.65 | ($1,399) | [trades](v31/hunterkillshot/hunterkillshot-mgc-20min-trades.csv) |
+| HunterKillShot | NQ 12-26 | 10 min | 226 | $71,205 | 1.38 | ($16,375) | [trades](v31/hunterkillshot/hunterkillshot-nq-10min-trades.csv) |
+| HunterKillShot | MNQ 12-26 | 10 min | 256 | $3,590.50 | 1.15 | ($3,506.50) | [trades](v31/hunterkillshot/hunterkillshot-mnq-10min-trades.csv) |
+| HunterKillShot | ES 12-26 | 30 min | 44 | $5,012.50 | 1.17 | ($9,412.50) | [trades](v31/hunterkillshot/hunterkillshot-es-30min-trades.csv) |
+| HunterKillShot | MES 12-26 | 30 min | 42 | $170 | 1.06 | ($1,047.50) | [trades](v31/hunterkillshot/hunterkillshot-mes-30min-trades.csv) |
+
+### `v31/<strategy>/<strategy>-<contract>-<bars>min-trades.csv`
+
+The Strategy Analyzer Trades grid as NinjaTrader exports it: `Trade number`, `Instrument`, `Account`, `Strategy`, `Market pos.`, `Qty`, `Entry price`, `Exit price`, `Entry time`, `Exit time`, `Entry name`, `Exit name`, `Profit`, `Cum. net profit`, `Commission`, `Clearing Fee`, `Exchange Fee`, `IP Fee`, `NFA Fee`, `MAE`, `MFE`, `ETD`, `Bars`. Times are `dd/MM/yyyy HH:mm:ss` Eastern. Losses in `Profit` are written in brackets, for example `($305.00)`. One contract per row; the commission and fee columns are zero because costs were off.
+
+```python
+import csv, glob
+
+def money(s):
+    s = s.replace("$", "").replace(",", "")
+    return -float(s[1:-1]) if s.startswith("(") else float(s)
+
+for path in sorted(glob.glob("v31/*/*-trades.csv")):
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    print(path, len(rows), "trades", round(sum(money(r["Profit"]) for r in rows), 2), "USD before costs")
+```
+
+The trade count and the sum match the Net column above and the strategy's results page.
 
 ## HunterML templates
 
@@ -94,7 +152,7 @@ for path in sorted(glob.glob("hunterml/excursions/*.csv")):
 
 Each file should report zero rows off.
 
-The other eleven strategies in the suite do not have published result packages yet, so there is nothing for them here.
+HunterNova, HunterSI, HunterORB and HunterASO do not have published result packages, so there is nothing for them here.
 
 ## Disclosures
 
