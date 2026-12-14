@@ -2,9 +2,9 @@
 
 The trade logs behind the figures on the [HuntersAlgo results page](https://huntersalgo.com/results), in one place so they can be downloaded and checked.
 
-**Every file here is a hypothetical result.** None of it is a live trading record, and none of it is a customer's account. The V3.1 files and the HunterBreakOut file come from NinjaTrader 8 Strategy Analyzer backtests. The HunterML files come from market replay and Strategy Analyzer runs.
+**Every file here is a hypothetical result.** None of it is a live trading record, and none of it is a customer's account. The V3.2 and V3.1 files and the HunterBreakOut file come from NinjaTrader 8 Strategy Analyzer backtests. The HunterML files come from market replay and Strategy Analyzer runs.
 
-All 51 files are byte-identical copies of the ones served at `huntersalgo.com/results/`.
+All 83 files are byte-identical copies of the ones served at `huntersalgo.com/results/`.
 
 ## What is in here
 
@@ -12,13 +12,55 @@ All 51 files are byte-identical copies of the ones served at `huntersalgo.com/re
 | --- | --- | --- |
 | [`hunterml/trades/`](hunterml/trades) | 10 CSV | One row per trade for each of the ten HunterML templates |
 | [`hunterml/excursions/`](hunterml/excursions) | 10 CSV | The same trades with exit price, MAE, MFE, stop and target |
+| [`v32/`](v32) | 32 CSV | One Strategy Analyzer trade log per V3.2 template, seven strategies, 1 May to 30 Oct 2026 |
 | [`v31/`](v31) | 30 CSV | One Strategy Analyzer trade log per V3.1 template, seven strategies, 29 Mar to 30 Sep 2026 |
 | [`hunterbreakout/`](hunterbreakout) | 1 JSON | The April 2026 HunterBreakOut backtest trade log |
 | [`analysis/`](analysis) | Script, 3 charts | Summary table, cumulative result, drawdown and excursion charts built from the CSVs |
 
+## V3.2 templates (22 November 2026)
+
+The current template set, made for strategy build v4.2.0: sixteen templates on seven strategies, HunterKillShot, HunterEMA, HunterFlare, HunterICT, Hunter3BP, HunterGC and HunterBreakOut, each with a micro version that uses one tenth of the full-size dollar limits. HunterBreakOut on NQ 60 min is new. HunterGC moves from 1 min to 3 min bars with entries 08:30 to 12:00. HunterEMA YM 60 min and HunterKillShot NQ 10 min get entry windows. The V3.1 templates stay available next to V3.2, and both sets run on v4.2.0. The template files themselves are part of the subscription and are not published here.
+
+Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template over 1 May to 30 Oct 2026: minute bars, one contract, commission and slippage off, Eastern time, strategy build v4.2.0. Together the sixteen full-size templates made $241,330 and the sixteen micro templates $18,957.25 over 2,711 trades. **These six months are in-sample.** The V3.2 settings were chosen on data that includes them, and the V3.2 set has no holdout year, so read these figures as the settings at their best. The same figures, with the summary screenshots, are on the [results page](https://huntersalgo.com/results).
+
+| Strategy | Instrument | Bars | Trades | Net | Profit factor | Max drawdown | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hunter3BP | NQ 12-26 | 4 min | 14 | $8,715 | 2.42 | ($2,865) | [trades](v32/hunter3bp/hunter3bp-nq-4min-trades.csv) |
+| Hunter3BP | MNQ 12-26 | 4 min | 13 | $69 | 1.07 | ($540) | [trades](v32/hunter3bp/hunter3bp-mnq-4min-trades.csv) |
+| Hunter3BP | ES 12-26 | 15 min | 23 | $6,125 | 1.97 | ($1,762.50) | [trades](v32/hunter3bp/hunter3bp-es-15min-trades.csv) |
+| Hunter3BP | MES 12-26 | 15 min | 23 | $491.25 | 1.66 | ($250) | [trades](v32/hunter3bp/hunter3bp-mes-15min-trades.csv) |
+| HunterBreakOut | NQ 12-26 | 60 min | 40 | $34,565 | 2.54 | ($5,910) | [trades](v32/hunterbreakout/hunterbreakout-nq-60min-trades.csv) |
+| HunterBreakOut | MNQ 12-26 | 60 min | 40 | $3,306.50 | 2.45 | ($596) | [trades](v32/hunterbreakout/hunterbreakout-mnq-60min-trades.csv) |
+| HunterBreakOut | ES 12-26 | 60 min | 64 | $3,612.50 | 1.13 | ($7,775) | [trades](v32/hunterbreakout/hunterbreakout-es-60min-trades.csv) |
+| HunterBreakOut | MES 12-26 | 60 min | 63 | $366.25 | 1.13 | ($776.25) | [trades](v32/hunterbreakout/hunterbreakout-mes-60min-trades.csv) |
+| HunterEMA | GC 12-26 | 15 min | 71 | $34,220 | 2.15 | ($6,330) | [trades](v32/hunterema/hunterema-gc-15min-trades.csv) |
+| HunterEMA | MGC 12-26 | 15 min | 69 | $3,325 | 2.14 | ($529) | [trades](v32/hunterema/hunterema-mgc-15min-trades.csv) |
+| HunterEMA | NQ 12-26 | 30 min | 138 | $6,600 | 1.93 | ($960) | [trades](v32/hunterema/hunterema-nq-30min-trades.csv) |
+| HunterEMA | MNQ 12-26 | 30 min | 139 | $652 | 1.91 | ($124) | [trades](v32/hunterema/hunterema-mnq-30min-trades.csv) |
+| HunterEMA | YM 12-26 | 60 min | 99 | $2,275 | 1.11 | ($3,180) | [trades](v32/hunterema/hunterema-ym-60min-trades.csv) |
+| HunterEMA | MYM 12-26 | 60 min | 99 | $156 | 1.07 | ($316.50) | [trades](v32/hunterema/hunterema-mym-60min-trades.csv) |
+| HunterFlare | GC 12-26 | 2 min | 181 | $39,930 | 1.78 | ($5,510) | [trades](v32/hunterflare/hunterflare-gc-2min-trades.csv) |
+| HunterFlare | MGC 12-26 | 2 min | 157 | $2,151 | 1.44 | ($595) | [trades](v32/hunterflare/hunterflare-mgc-2min-trades.csv) |
+| HunterFlare | YM 12-26 | 2 min | 253 | $4,185 | 1.09 | ($4,560) | [trades](v32/hunterflare/hunterflare-ym-2min-trades.csv) |
+| HunterFlare | MYM 12-26 | 2 min | 250 | $183 | 1.04 | ($1,062) | [trades](v32/hunterflare/hunterflare-mym-2min-trades.csv) |
+| HunterFlare | ES 12-26 | 15 min | 33 | $3,375 | 1.68 | ($1,537.50) | [trades](v32/hunterflare/hunterflare-es-15min-trades.csv) |
+| HunterFlare | MES 12-26 | 15 min | 28 | $213.75 | 1.43 | ($222.50) | [trades](v32/hunterflare/hunterflare-mes-15min-trades.csv) |
+| HunterGC | GC 12-26 | 3 min | 43 | $15,650 | 2.52 | ($1,800) | [trades](v32/huntergc/huntergc-gc-3min-trades.csv) |
+| HunterGC | MGC 12-26 | 3 min | 45 | $1,285 | 2.00 | ($186) | [trades](v32/huntergc/huntergc-mgc-3min-trades.csv) |
+| HunterICT | GC 12-26 | 4 min | 26 | $26,480 | 4.15 | ($3,160) | [trades](v32/hunterict/hunterict-gc-4min-trades.csv) |
+| HunterICT | MGC 12-26 | 4 min | 32 | $2,374 | 3.76 | ($232) | [trades](v32/hunterict/hunterict-mgc-4min-trades.csv) |
+| HunterICT | YM 12-26 | 45 min | 1 | $315 | no losses | $0 | [trades](v32/hunterict/hunterict-ym-45min-trades.csv) |
+| HunterICT | MYM 12-26 | 45 min | 4 | $170 | no losses | $0 | [trades](v32/hunterict/hunterict-mym-45min-trades.csv) |
+| HunterKillShot | NQ 12-26 | 10 min | 214 | $34,530 | 1.19 | ($28,940) | [trades](v32/hunterkillshot/hunterkillshot-nq-10min-trades.csv) |
+| HunterKillShot | MNQ 12-26 | 10 min | 207 | $2,906 | 1.16 | ($2,344) | [trades](v32/hunterkillshot/hunterkillshot-mnq-10min-trades.csv) |
+| HunterKillShot | ES 12-26 | 30 min | 46 | $10,662.50 | 1.35 | ($10,875) | [trades](v32/hunterkillshot/hunterkillshot-es-30min-trades.csv) |
+| HunterKillShot | MES 12-26 | 30 min | 45 | $1,197.50 | 1.42 | ($1,021.25) | [trades](v32/hunterkillshot/hunterkillshot-mes-30min-trades.csv) |
+| HunterKillShot | GC 12-26 | 20 min | 128 | $10,090 | 1.15 | ($7,630) | [trades](v32/hunterkillshot/hunterkillshot-gc-20min-trades.csv) |
+| HunterKillShot | MGC 12-26 | 20 min | 123 | $111 | 1.02 | ($1,495) | [trades](v32/hunterkillshot/hunterkillshot-mgc-20min-trades.csv) |
+
 ## V3.1 templates (26 October 2026)
 
-The current template set for seven of the rule-based strategies: HunterKillShot, HunterEMA, HunterFlare, HunterICT, Hunter3BP, HunterGC and HunterBreakOut, each on one to three markets, each in a full-size and a micro version. The settings were tuned on 1 Oct 2024 to 30 Sep 2026 and then run on 1 Oct 2023 to 30 Sep 2024, a year the tuning never saw; the fifteen kept are the ones that made money in that year with a drawdown under three times the profit. The template files themselves are part of the subscription and are not published here.
+The template set before V3.2, still available next to it, for seven of the rule-based strategies: HunterKillShot, HunterEMA, HunterFlare, HunterICT, Hunter3BP, HunterGC and HunterBreakOut, each on one to three markets, each in a full-size and a micro version. The settings were tuned on 1 Oct 2024 to 30 Sep 2026 and then run on 1 Oct 2023 to 30 Sep 2024, a year the tuning never saw; the fifteen kept are the ones that made money in that year with a drawdown under three times the profit. The template files themselves are part of the subscription and are not published here.
 
 Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template over 29 Mar to 30 Sep 2026: minute bars, one contract, commission and slippage off, Eastern time. The same figures, with the summary screenshots, are on each strategy's results page, for example [HunterKillShot](https://huntersalgo.com/strategies/hunterkillshot/results). These six months sit inside the tuning window, so they show the settings at their best; the year never used for tuning is the honest number, and it is on the results pages.
 
@@ -55,7 +97,7 @@ Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template
 | HunterKillShot | ES 12-26 | 30 min | 44 | $5,012.50 | 1.17 | ($9,412.50) | [trades](v31/hunterkillshot/hunterkillshot-es-30min-trades.csv) |
 | HunterKillShot | MES 12-26 | 30 min | 42 | $170 | 1.06 | ($1,047.50) | [trades](v31/hunterkillshot/hunterkillshot-mes-30min-trades.csv) |
 
-### `v31/<strategy>/<strategy>-<contract>-<bars>min-trades.csv`
+### `v32/` and `v31/<strategy>/<strategy>-<contract>-<bars>min-trades.csv`
 
 The Strategy Analyzer Trades grid as NinjaTrader exports it: `Trade number`, `Instrument`, `Account`, `Strategy`, `Market pos.`, `Qty`, `Entry price`, `Exit price`, `Entry time`, `Exit time`, `Entry name`, `Exit name`, `Profit`, `Cum. net profit`, `Commission`, `Clearing Fee`, `Exchange Fee`, `IP Fee`, `NFA Fee`, `MAE`, `MFE`, `ETD`, `Bars`. Times are `dd/MM/yyyy HH:mm:ss` Eastern. Losses in `Profit` are written in brackets, for example `($305.00)`. One contract per row; the commission and fee columns are zero because costs were off.
 
@@ -66,12 +108,12 @@ def money(s):
     s = s.replace("$", "").replace(",", "")
     return -float(s[1:-1]) if s.startswith("(") else float(s)
 
-for path in sorted(glob.glob("v31/*/*-trades.csv")):
+for path in sorted(glob.glob("v3*/*/*-trades.csv")):
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     print(path, len(rows), "trades", round(sum(money(r["Profit"]) for r in rows), 2), "USD before costs")
 ```
 
-The trade count and the sum match the Net column above and the strategy's results page.
+The trade count and the sum match the Net columns above and the results pages.
 
 ## HunterML templates
 

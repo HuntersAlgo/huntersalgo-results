@@ -1,0 +1,2 @@
+Trade number,Instrument,Account,Strategy,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Entry name,Exit name,Profit,Cum. net profit,Commission,Clearing Fee,Exchange Fee,IP Fee,NFA Fee,MAE,MFE,ETD,Bars,
+1,YM 12-26,Backtest,HunterICT_NT,Long,1,52982,53045,16/07/2026 11:15:00,16/07/2026 11:15:00,LongICT,Profit target,$315.00,$315.00,$0.00,$0.00,$0.00,$0.00,$0.00,$0.00,$315.00,$0.00,1,

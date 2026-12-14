@@ -1,0 +1,5 @@
+Trade number,Instrument,Account,Strategy,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Entry name,Exit name,Profit,Cum. net profit,Commission,Clearing Fee,Exchange Fee,IP Fee,NFA Fee,MAE,MFE,ETD,Bars,
+1,MYM 12-26,Backtest,HunterICT_NT,Long,1,52559,52667,17/06/2026 12:00:00,17/06/2026 12:00:00,LongICT,Profit target,$54.00,$54.00,$0.00,$0.00,$0.00,$0.00,$0.00,$0.00,$54.00,$0.00,1,
+2,MYM 12-26,Backtest,HunterICT_NT,Long,1,52982,53052,16/07/2026 11:15:00,16/07/2026 11:15:00,LongICT,Profit target,$35.00,$89.00,$0.00,$0.00,$0.00,$0.00,$0.00,$0.00,$35.00,$0.00,1,
+3,MYM 12-26,Backtest,HunterICT_NT,Short,1,53634,53557,17/08/2026 11:15:00,17/08/2026 11:15:00,ShortICT,Profit target,$38.50,$127.50,$0.00,$0.00,$0.00,$0.00,$0.00,$0.00,$38.50,$0.00,1,
+4,MYM 12-26,Backtest,HunterICT_NT,Short,1,53170,53085,20/08/2026 11:15:00,20/08/2026 12:45:00,ShortICT,Flatten,$42.50,$170.00,$0.00,$0.00,$0.00,$0.00,$0.00,$59.00,$57.00,$14.50,3,
