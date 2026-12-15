@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How the tests were run
+    url: https://huntersalgo.com/methodology
+    about: Test windows, settings and the limits of hypothetical results.
+  - name: Setup help and questions
+    url: https://huntersalgo.com/discord
+    about: The Discord is the fastest place to ask about installing or running the software.
+  - name: Licence, account or billing
+    url: https://huntersalgo.com/contact
+    about: Private matters go through the contact page, not a public issue.

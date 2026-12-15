@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="HuntersAlgo published test files: every trade log behind the results page. Published tests are hypothetical, not live returns." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://huntersalgo.com/">huntersalgo.com</a> ·
+  <a href="https://huntersalgo.com/results">Results page</a> ·
+  <a href="https://github.com/HuntersAlgo/huntersalgo-setup">Setup docs</a> ·
+  <a href="https://github.com/HuntersAlgo/risk-calculators">Risk calculators</a> ·
+  <a href="https://github.com/HuntersAlgo/hunterstrike-playbook">HunterStrike playbook</a> ·
+  <a href="https://huntersalgo.com/discord">Discord</a>
+</p>
+
 # HuntersAlgo published test files
 
 The trade logs behind the figures on the [HuntersAlgo results page](https://huntersalgo.com/results), in one place so they can be downloaded and checked.
@@ -5,6 +18,25 @@ The trade logs behind the figures on the [HuntersAlgo results page](https://hunt
 **Every file here is a hypothetical result.** None of it is a live trading record, and none of it is a customer's account. The V3.2 and V3.1 files and the HunterBreakOut file come from NinjaTrader 8 Strategy Analyzer backtests. The HunterML files come from market replay and Strategy Analyzer runs.
 
 All 83 files are byte-identical copies of the ones served at `huntersalgo.com/results/`.
+
+## Quick start
+
+```
+git clone https://github.com/HuntersAlgo/huntersalgo-results.git
+cd huntersalgo-results
+python scripts/check_results.py
+```
+
+Python 3.9 or later, nothing to install. The script recounts every V3.2, V3.1, HunterML and HunterBreakOut file, adds up the `Profit` column, and fails if a trade count, net figure or total in this README does not match the files. It only reads them. The same check, plus a link check, runs on every push and pull request.
+
+## Start with one file
+
+**[HunterFlare on GC, 2-minute bars, V3.2](v32/hunterflare/hunterflare-gc-2min-trades.csv)**: 181 trades from 1 May to 30 Oct 2026, $39,930 net on one GC contract, profit factor 1.78, max drawdown ($5,510).
+
+- **Best case, not typical.** It is the highest-net of the 32 V3.2 templates. The same strategy made $4,185 over 253 trades on YM.
+- **In-sample.** The V3.2 settings were chosen on data that includes these six months, and V3.2 has no holdout year.
+- **No costs.** One contract, commission and slippage off, so every one of the 181 trades would pay both in real trading.
+- **Backtest, not execution.** Strategy Analyzer on minute bars, not fills on a live account.
 
 ## What is in here
 
@@ -15,13 +47,14 @@ All 83 files are byte-identical copies of the ones served at `huntersalgo.com/re
 | [`v32/`](v32) | 32 CSV | One Strategy Analyzer trade log per V3.2 template, seven strategies, 1 May to 30 Oct 2026 |
 | [`v31/`](v31) | 30 CSV | One Strategy Analyzer trade log per V3.1 template, seven strategies, 29 Mar to 30 Sep 2026 |
 | [`hunterbreakout/`](hunterbreakout) | 1 JSON | The April 2026 HunterBreakOut backtest trade log |
-| [`analysis/`](analysis) | Script, 3 charts | Summary table, cumulative result, drawdown and excursion charts built from the CSVs |
+| [`analysis/`](analysis) | Script, 3 charts | Summary table, cumulative result, drawdown and excursion charts built from the HunterML CSVs |
+| [`scripts/`](scripts) | 2 scripts | The README and link checks described above |
 
 ## V3.2 templates (22 November 2026)
 
 The current template set, made for strategy build v4.2.0: sixteen templates on seven strategies, HunterKillShot, HunterEMA, HunterFlare, HunterICT, Hunter3BP, HunterGC and HunterBreakOut, each with a micro version that uses one tenth of the full-size dollar limits. HunterBreakOut on NQ 60 min is new. HunterGC moves from 1 min to 3 min bars with entries 08:30 to 12:00. HunterEMA YM 60 min and HunterKillShot NQ 10 min get entry windows. The V3.1 templates stay available next to V3.2, and both sets run on v4.2.0. The template files themselves are part of the subscription and are not published here.
 
-Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template over 1 May to 30 Oct 2026: minute bars, one contract, commission and slippage off, Eastern time, strategy build v4.2.0. Together the sixteen full-size templates made $241,330 and the sixteen micro templates $18,957.25 over 2,711 trades. **These six months are in-sample.** The V3.2 settings were chosen on data that includes them, and the V3.2 set has no holdout year, so read these figures as the settings at their best. The same figures, with the summary screenshots, are on the [results page](https://huntersalgo.com/results).
+Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template over 1 May to 30 Oct 2026: minute bars, one contract, commission and slippage off, Eastern time, strategy build v4.2.0. The sixteen full-size templates made $241,330 together and the sixteen micro templates $18,957.25, across 2,711 trades in all 32 logs. **These six months are in-sample.** The V3.2 settings were chosen on data that includes them, and the V3.2 set has no holdout year, so read these figures as the settings at their best. The same figures, with the summary screenshots, are on the [results page](https://huntersalgo.com/results).
 
 | Strategy | Instrument | Bars | Trades | Net | Profit factor | Max drawdown | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -99,7 +132,7 @@ Each file below is the NinjaTrader 8 Strategy Analyzer trade log of one template
 
 ### `v32/` and `v31/<strategy>/<strategy>-<contract>-<bars>min-trades.csv`
 
-The Strategy Analyzer Trades grid as NinjaTrader exports it: `Trade number`, `Instrument`, `Account`, `Strategy`, `Market pos.`, `Qty`, `Entry price`, `Exit price`, `Entry time`, `Exit time`, `Entry name`, `Exit name`, `Profit`, `Cum. net profit`, `Commission`, `Clearing Fee`, `Exchange Fee`, `IP Fee`, `NFA Fee`, `MAE`, `MFE`, `ETD`, `Bars`. Times are `dd/MM/yyyy HH:mm:ss` Eastern. Losses in `Profit` are written in brackets, for example `($305.00)`. One contract per row; the commission and fee columns are zero because costs were off.
+The Strategy Analyzer Trades grid as NinjaTrader exports it: `Trade number`, `Instrument`, `Account`, `Strategy`, `Market pos.`, `Qty`, `Entry price`, `Exit price`, `Entry time`, `Exit time`, `Entry name`, `Exit name`, `Profit`, `Cum. net profit`, `Commission`, `Clearing Fee`, `Exchange Fee`, `IP Fee`, `NFA Fee`, `MAE`, `MFE`, `ETD`, `Bars`. Times are `dd/MM/yyyy HH:mm:ss` Eastern. Losses in `Profit` carry a minus sign, for example `-$390.00`. One contract per row; the commission and fee columns are zero because costs were off.
 
 ```python
 import csv, glob
@@ -113,7 +146,7 @@ for path in sorted(glob.glob("v3*/*/*-trades.csv")):
     print(path, len(rows), "trades", round(sum(money(r["Profit"]) for r in rows), 2), "USD before costs")
 ```
 
-The trade count and the sum match the Net columns above and the results pages.
+The trade count and the sum match the Net columns above and the results pages. [`scripts/check_results.py`](scripts/check_results.py) checks that for every row.
 
 ## HunterML templates
 
@@ -195,6 +228,10 @@ for path in sorted(glob.glob("hunterml/excursions/*.csv")):
 Each file should report zero rows off.
 
 HunterNova, HunterSI, HunterORB and HunterASO do not have published result packages, so there is nothing for them here.
+
+## Found a mismatch?
+
+If a number in this README or on the results page does not match a file, [open a data mismatch issue](https://github.com/HuntersAlgo/huntersalgo-results/issues/new/choose) with the file path and how you checked. Questions about running the software go to the [Discord](https://huntersalgo.com/discord); anything about your account goes through the [contact page](https://huntersalgo.com/contact), not a public issue.
 
 ## Disclosures
 

@@ -1,0 +1,37 @@
+name: Data mismatch
+description: A figure in a README or on the results page does not match a published file.
+title: "Data mismatch: "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is public. Do not include your email, licence details, account numbers, broker statements or screenshots that show them.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: Path of the file in this repo.
+      placeholder: v32/hunterflare/hunterflare-gc-2min-trades.csv
+    validations:
+      required: true
+  - type: textarea
+    id: claimed
+    attributes:
+      label: What the README or results page says
+      description: Quote the figure and say where it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What the file shows
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How you checked
+      description: The script, spreadsheet steps or code you used, so the result can be reproduced.
+    validations:
+      required: true
