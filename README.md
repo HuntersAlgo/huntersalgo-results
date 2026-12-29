@@ -227,8 +227,6 @@ for path in sorted(glob.glob("hunterml/excursions/*.csv")):
 
 Each file should report zero rows off.
 
-HunterNova, HunterSI, HunterORB and HunterASO do not have published result packages, so there is nothing for them here.
-
 ## Found a mismatch?
 
 If a number in this README or on the results page does not match a file, [open a data mismatch issue](https://github.com/HuntersAlgo/huntersalgo-results/issues/new/choose) with the file path and how you checked. Questions about running the software go to the [Discord](https://huntersalgo.com/discord); anything about your account goes through the [contact page](https://huntersalgo.com/contact), not a public issue.
